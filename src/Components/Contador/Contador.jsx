@@ -1,32 +1,27 @@
-import { useState } from "react";
+import Style from "./Contador.module.css";
 
 function Contador({ cantidad, setCantidad, stock }) {
-    
-    const [contador, setContador] = useState(0);
-    
-    function sumProducto () {
-        setContador(contador + 1)
-        }
-
-        function resProducto () {
-            setContador(contador - 1)
-        }
-
-return (
-    <div style={{
-        display:"flex",
-        flexDirection: "row",
-        justifyContent:"center",
-        alignContent:"center",
-        gap:"5 px",
-        background:"transparent"
-    }}>
-        <button onClick={() => setCantidad(cantidad - 1)} disabled={cantidad <= 0}>-</button>
-        <hr />
-        <span>{cantidad}</span>
-        <button onClick={() => setCantidad(cantidad + 1)} disabled={cantidad >= stock}>+</button>
+  return (
+    <div className={Style.contador}>
+      <button
+        type="button"
+        aria-label="Quitar una unidad"
+        onClick={() => setCantidad(cantidad - 1)}
+        disabled={cantidad <= 0}
+      >
+        −
+      </button>
+      <span className={Style.valor} aria-live="polite">{cantidad}</span>
+      <button
+        type="button"
+        aria-label="Agregar una unidad"
+        onClick={() => setCantidad(cantidad + 1)}
+        disabled={cantidad >= stock}
+      >
+        +
+      </button>
     </div>
-)
-
+  );
 }
+
 export default Contador;

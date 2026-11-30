@@ -1,25 +1,24 @@
 import './App.css';
-import Layout from './Components/Layout/Layout';
-import FormularioContainer from './Components/Formulario/FormularioContainer';
-import ListadoProductos from './Components/ListadoProductos/ListadoProductos';
 import { Routes, Route } from 'react-router-dom';
-import Bienvenida from './Bienvenida';
-import ProductoDetalle from './Components/ListadoProductos/ProductoDetalle';
+import Layout from './Components/Layout/Layout';
 import Inicio from './Components/Inicio/Inicio';
 import Cart from './Components/Carrito/Cart';
+import FormularioContainer from './Components/Formulario/FormularioContainer';
+import ProductosFirebase from './Components/ListadoProductos/ProductosFirebase';
+import ProductoDetalle from './Components/ListadoProductos/ProductoDetalle';
 
 function App() {
   return (
- <Routes>
-    <Route element={<Layout />}>
-    <Route path='/' element={<Inicio/>}/>
-    <Route path='/inicio' element={<Bienvenida/>} />
-    <Route path='/carrito' element={<Cart/>} />
-    <Route path='/productos' element={<ListadoProductos/>}/>
-    <Route path="/producto/:id" element={<ProductoDetalle />} />
-    <Route path='/contacto' element={<FormularioContainer/>}/>
-    </Route>
-   </Routes>   
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/inicio" element={<Inicio />} />
+        <Route path="/carrito" element={<Cart />} />
+        <Route path="/productos" element={<ProductosFirebase />} />
+        <Route path="/producto/:id" element={<ProductoDetalle />} />
+        <Route path="/contacto" element={<FormularioContainer />} />
+      </Route>
+    </Routes>
   );
 }
 

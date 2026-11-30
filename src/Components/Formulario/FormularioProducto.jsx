@@ -1,45 +1,37 @@
 import React from "react";
+import Style from "./Formulario.module.css";
 
-function FormularioProducto ({DatosForm,manejarCambio, manejarEnvio, manejarCambioImagen}) {
-    const formStyle = {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        maxWidth: '100%',
-        margin: '20px auto',
-        padding: '20px',
-        border: '2px solid white',
-        borderRadius: '8px',
-        gap: '10px',
-        color: 'white'
-        };
+function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen }) {
+  return (
+    <section className="pagina">
+      <form className={Style.formulario} onSubmit={manejarEnvio}>
+        <h2 className={Style.titulo}>Agregar producto nuevo</h2>
 
-    return (
-    <form style={formStyle} onSubmit={manejarEnvio}>
-        <h3>Agregar producto nuevo</h3>
-        <div>
-            <label htmlFor="id">Numero del Producto</label>
-            <input type="text" name="id" onChange={manejarCambio} />
+        <div className={Style.campo}>
+          <label htmlFor="id">Numero del Producto</label>
+          <input id="id" type="text" name="id" value={datosForm.id} onChange={manejarCambio} />
         </div>
-        <div>
-            <label htmlFor="nombre">Nombre del Producto</label>
-            <input type="text" name="nombre" onChange={manejarCambio} />
+        <div className={Style.campo}>
+          <label htmlFor="nombre">Nombre del Producto</label>
+          <input id="nombre" type="text" name="nombre" value={datosForm.nombre} onChange={manejarCambio} />
         </div>
-        <div>
-            <label htmlFor="precio">Precio del Producto</label>
-            <input type="number" name="precio" onChange={manejarCambio} />
+        <div className={Style.campo}>
+          <label htmlFor="precio">Precio del Producto</label>
+          <input id="precio" type="number" name="precio" value={datosForm.precio} onChange={manejarCambio} />
         </div>
-        <div>
-            <label htmlFor="stock">Stock del Producto</label>
-            <input type="number" name="stock" onChange={manejarCambio} />
-         </div>
-        <div>
-            <label htmlFor="">Imagen del Producto</label>
-            <input type="file" onChange={manejarCambioImagen} />
+        <div className={Style.campo}>
+          <label htmlFor="stock">Stock del Producto</label>
+          <input id="stock" type="number" name="stock" value={datosForm.stock} onChange={manejarCambio} />
         </div>
+        <div className={Style.campo}>
+          <label htmlFor="imagen">Imagen del Producto</label>
+          <input id="imagen" type="file" accept="image/*" onChange={manejarCambioImagen} />
+        </div>
+
         <button type="submit">Guardar producto</button>
-    </form>        
-    );
+      </form>
+    </section>
+  );
 }
 
 export default FormularioProducto;

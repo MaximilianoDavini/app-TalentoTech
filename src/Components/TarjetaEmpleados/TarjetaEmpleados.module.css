@@ -1,27 +1,46 @@
 .moduloCard {
-    height: auto;
-    width: 50%;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .empleadosCard {
-    height: auto;
-    width: 100%;
-     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--prussian-blue);
-    border: 2px solid var(--dusty-denim);
-    gap: 10px;
-    padding: 5px;
-    margin: 2px;
+  flex: 0 1 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  background: var(--prussian-blue);
+  border: 2px solid var(--dusty-denim);
+  border-radius: var(--radius);
+  transition: transform 0.2s, background 0.2s;
 }
 
-img {
-    height: 50px;
-    width: 50px;
-    background-color: transparent;
+.empleadosCard:hover {
+  transform: translateY(-3px);
+  background: var(--panel-hover);
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.nombre {
+  font-weight: 700;
+}
+
+.email {
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.puesto {
+  margin-top: auto;
+  color: var(--muted);
 }

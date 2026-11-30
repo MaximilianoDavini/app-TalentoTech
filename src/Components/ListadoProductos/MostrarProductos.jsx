@@ -1,40 +1,40 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import styles from "../ListadoProductos/Productos.module.css";
+import styles from "./Productos.module.css";
 import Contador from "../Contador/Contador";
 import Favorito from "../Favorito/Favorito";
 import { useCart } from "../../Context/CartContext";
 
 function MostrarProductos({ id, nombre, detalle, stock, precio, imagen }) {
+  const producto = { id, nombre, precio, stock, imagen };
+  const [cantidad, setCantidad] = useState(0);
+  const { addToCart, getCantidadActual } = useCart();
+  const cantidadActual = getCantidadActual(id);
+  const disponible = stock - cantidadActual;
 
-    const producto = { id, nombre, precio, stock, imagen };
-    const [cantidad, setCantidad] = useState(0);
-    const { addToCart } = useCart(); // Traemos la función del contexto
-    
-    const handleAddToCart = () => {
-        if (cantidad === 0) return;
-         addToCart(producto, cantidad);
-         alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
-         setCantidad(0);
-        };
-    
+  const handleAddToCart = () => {
+    if (cantidad === 0) return;
+    addToCart(producto, cantidad);
+    alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
+    setCantidad(0);
+  };
 
-    return (
-        <div className={styles.productoContainer}>
-            <Favorito />
-
-            <Link to={`/producto/${id}`}>
-                <h2>{nombre}</h2>
-                <img src={imagen} alt={nombre} width="150" height="150" />
-                <p>Precio: ${precio}</p>
-            </Link>
-            <p>Detalle: {detalle}</p>
-            <p>Stock: {stock}</p>
-            <Link to={`/producto/${producto.id}`}>Ver detalle</Link>
-            <Contador cantidad={cantidad} setCantidad={setCantidad} stock={stock} />
-            <button onClick={handleAddToCart}> Agregar {cantidad} al carrito </button>
-        </div>
-    );
+  return (
+    <article className={styles.productoContainer}>
+      <Favorito />
+      <img className={styles.imagen} src={imagen} alt={nombre} />
+      <h2 className={styles.nombre}>{nombre}</h2>
+      <p className={styles.precio}>${precio}</p>
+      <p className={styles.detalleTexto}>{detalle}</p>
+      <p className={styles.stock}>Stock: {disponible}</p>
+      <Link className={styles.verDetalle} to={`/producto/${id}`}>Ver detalle</Link>
+      <Contador cantidad={cantidad} setCantidad={setCantidad} stock={disponible} />
+      <p className={styles.enCarrito}>En carrito: {cantidadActual}</p>
+      <button className={styles.agregar} onClick={handleAddToCart} disabled={cantidad === 0}>
+        Agregar {cantidad} al carrito
+      </button>
+    </article>
+  );
 }
 
 export default MostrarProductos;

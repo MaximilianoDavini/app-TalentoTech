@@ -1,28 +1,20 @@
 import { useState } from "react";
+import Style from "./Favorito.module.css";
 
-function Favorito () {
+function Favorito() {
+  const [esFavorito, setEsFavorito] = useState(false);
 
-    const [esFavorito, setFavorito] = useState (true);
-    
-    function marcarFavorito () {
-        setFavorito (!esFavorito);
-    }
-
-    if (!esFavorito) {
-        return (
-            <>
-            <p onClick={marcarFavorito}>⭐</p>
-            </>
-        );
-            
-    } else
-    {
-        return (
-        <p onClick={marcarFavorito}>☆</p>            
-        );
-        
-    }
-
+  return (
+    <button
+      type="button"
+      className={Style.favorito}
+      onClick={() => setEsFavorito(!esFavorito)}
+      aria-pressed={esFavorito}
+      aria-label={esFavorito ? "Quitar de favoritos" : "Marcar como favorito"}
+    >
+      {esFavorito ? "⭐" : "☆"}
+    </button>
+  );
 }
 
 export default Favorito;

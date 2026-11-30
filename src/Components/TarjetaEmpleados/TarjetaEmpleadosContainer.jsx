@@ -1,45 +1,45 @@
-import { useEffect, useState } from "react";
-import Style from "../TarjetaEmpleados/TarjetaEmpleados.module.css"
+import { collection, getDocs } from "firebase/firestore";
+import React, {useState, useEffect} from "react";
+import { db } from "../../firebase/config";
 import TarjetaEmpleados from "./TarjetaEmpleados";
-function TarjetaEmpleadosContainer () {
-    const [Listado, SetListado] = useState([]);
-    const url = "/Empleados.json";
-    useEffect( () => {
-        async function ObtenerEmpleados() {
-    try {
-        const response = await fetch(url);
-        const data = await response.json();
-        SetListado (data);   
-        } catch {
-        console.log("error")
+import Style from "../TarjetaEmpleados/TarjetaEmpleados.module.css"
+
+function TarjetaEmpleadosContainer() {
+
+    const [empleados, setEmpleados] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState(null);
+    
+    useEffect(() => {
+        async function obtenerEmpleados() {
+            try {
+                const resp = await getDocs(collection(db, "equipo"));
+                setEmpleados(resp.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
+            } catch (err) {
+                console.log("Error al traer los empleados:", err);
+                setError("No se pudieron cargar los empleados.");
+            } finally {
+                setCargando(false);
+            }
         }
-    }
-    ObtenerEmpleados();
- },[]);
-//     return (
-//         <>
-//         {
-//         Listado.map(
-//             (Lista, index) => (
-//                 <TarjetaEmpleados key={index}
-//                  id={Lista.id} nombre={Lista.nombre} email={Lista.email} puesto={Lista.puesto}/>
-//             )
-//         )
-//     }
-//     </>
-//     );
-  //PREVIO HECHO  
+    
+        obtenerEmpleados();
+    }, []);
+    if (cargando) return <p className="estado">Cargando empleados...</p>;
+    if (error) return <p className="estado">{error}</p>;
+
+
 return (
     <div className={Style.moduloCard}>
         {
-            Listado.map(
+            empleados.map(
                 (Lista,index) => ( 
                 <TarjetaEmpleados 
                 key={index}
-                img={Lista.img}
                 nombre={Lista.nombre}
                 email={Lista.email}
                 puesto={Lista.puesto}
+                imagen={Lista.imagen}
                 />
                 )
             )

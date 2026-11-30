@@ -46,9 +46,23 @@ const getTotalCart = () => {
     return cart.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 };
 
+// obtengo cantidad total actual de un producto por id
+const getCantidadActual = (productoId) => {
+     const item = cart.find(item => item.id === productoId);
+     return item ? item.cantidad : 0;
+    };
+// elimino un prod del carrito
+    const eliminarItem = (productoId) => {
+    const updateCart = cart.filter(item => item.id !== productoId);
+    setCart(updateCart);
+    };
+// Verifico si el producto ya esta en el carrito
+const EstaEnCart = (productoId) => {
+    return cart.some(item => item.id === productoId);
+};
 // Retornamos el provider
 return (
-<CartContext.Provider value = { {cart, addToCart, clearCart, getCantidadCart, getTotalCart} } >
+<CartContext.Provider value = { {cart, eliminarItem, EstaEnCart, getCantidadActual, addToCart, clearCart, getCantidadCart, getTotalCart} } >
     {children}
 </CartContext.Provider>
 );
