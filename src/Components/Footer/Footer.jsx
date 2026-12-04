@@ -4,11 +4,10 @@ import TarjetaEmpleadosContainer from "../TarjetaEmpleados/TarjetaEmpleadosConta
 function Footer() {
   return (
     <footer className={Style.footer}>
-      <TarjetaEmpleadosContainer />
       <p className={Style.creditos}>
         Diseño y Desarrollo Web realizado con tecnología ReactJS.<br />
         Curso Talento Tech 2026.<br />
-        Maximiliano Davini @ Todos los derecho reservados.<br />
+        Maximiliano Davini @ Todos los derechos reservados.<br />
         Copyright 2026
       </p>
     </footer>

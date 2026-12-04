@@ -31,6 +31,8 @@ function TarjetaEmpleadosContainer() {
 
 return (
     <div className={Style.moduloCard}>
+        <h1>Nuestro equipo</h1> <hr />
+        <p>En <b>Mundo Impresoras</b> nos especializamos en la venta de impresoras, insumos y accesorios, ofreciendo soluciones para satisfacer las necesidades de hogares, profesionales y empresas. Trabajamos con productos de calidad, buscando brindar variedad, precios competitivos y una atención personalizada. Nuestro compromiso es ofrecer confianza, asesoramiento y soluciones prácticas para que imprimir sea más fácil.</p> <hr />
         {
             empleados.map(
                 (Lista,index) => ( 

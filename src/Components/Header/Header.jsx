@@ -18,9 +18,10 @@ function Header() {
           <li><NavLink to="/" end className={claseLink}>INICIO</NavLink></li>
           <li><NavLink to="/productos" className={claseLink}>PRODUCTOS</NavLink></li>
           <li><NavLink to="/contacto" className={claseLink}>CONTACTO</NavLink></li>
+          <li><NavLink to="/equipo" className={claseLink}>NOSOTROS</NavLink></li>
           <li>
             <NavLink to="/carrito" className={claseLink}>
-              Carrito 🛒
+              CARRITO 🛒
               {totalItems > 0 && <span className={Style.badge}>{totalItems}</span>}
             </NavLink>
           </li>

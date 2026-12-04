@@ -6,6 +6,7 @@ import Cart from './Components/Carrito/Cart';
 import FormularioContainer from './Components/Formulario/FormularioContainer';
 import ProductosFirebase from './Components/ListadoProductos/ProductosFirebase';
 import ProductoDetalle from './Components/ListadoProductos/ProductoDetalle';
+import TarjetaEmpleadosContainer from './Components/TarjetaEmpleados/TarjetaEmpleadosContainer';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="/productos" element={<ProductosFirebase />} />
         <Route path="/producto/:id" element={<ProductoDetalle />} />
         <Route path="/contacto" element={<FormularioContainer />} />
+        <Route path="/equipo" element={<TarjetaEmpleadosContainer />} />
       </Route>
     </Routes>
   );
